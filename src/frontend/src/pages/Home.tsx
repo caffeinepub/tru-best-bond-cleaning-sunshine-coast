@@ -12,6 +12,7 @@ import {
   Home as HomeIcon,
   Layers,
   Leaf,
+  MapPin,
   Shield,
   Sparkles,
   Star,
@@ -57,6 +58,21 @@ const services = [
     href: "/services/wall-spot-cleaning",
   },
 ];
+
+const suburbs = [
+  { name: "Noosa Heads", href: "/suburbs/noosa-heads" },
+  { name: "Maroochydore", href: "/suburbs/maroochydore" },
+  { name: "Caloundra", href: "/suburbs/caloundra" },
+  { name: "Mooloolaba", href: "/suburbs/mooloolaba" },
+  { name: "Kawana Waters", href: "/suburbs/kawana-waters" },
+  { name: "Buderim", href: "/suburbs/buderim" },
+  { name: "Nambour", href: "/suburbs/nambour" },
+  { name: "Coolum Beach", href: "/suburbs/coolum-beach" },
+  { name: "Sippy Downs", href: "/suburbs/sippy-downs" },
+  { name: "Palmview", href: "/suburbs/palmview" },
+  { name: "Peregian Beach", href: "/suburbs/peregian-beach" },
+  { name: "Twin Waters", href: "/suburbs/twin-waters" },
+] as const;
 
 const testimonials = [
   {
@@ -230,6 +246,48 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Suburbs We Serve */}
+      <section className="py-16 bg-secondary" data-ocid="suburbs.section">
+        <div className="container max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-display font-bold text-3xl text-foreground mb-3">
+              Bond Cleaning Across the Sunshine Coast
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+              We cover every major suburb on the Sunshine Coast. Click your
+              suburb to find out more.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {suburbs.map((suburb, i) => (
+              <Link
+                key={suburb.href}
+                to={suburb.href}
+                data-ocid={`suburbs.item.${i + 1}`}
+                className="group"
+              >
+                <div className="flex items-center gap-2 bg-background border border-border rounded-xl px-4 py-3 hover:border-primary/40 hover:shadow-sm transition-all duration-200">
+                  <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
+                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                    {suburb.name}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="text-center text-muted-foreground text-sm mt-6">
+            Not sure if we cover your area?{" "}
+            <a
+              href="tel:0488841883"
+              className="text-primary font-medium hover:underline"
+            >
+              Call us on 0488 841 883
+            </a>{" "}
+            and we'll let you know.
+          </p>
         </div>
       </section>
 

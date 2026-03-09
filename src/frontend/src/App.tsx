@@ -21,6 +21,19 @@ import OvenCleaning from "@/pages/services/OvenCleaning";
 import WallSpotCleaning from "@/pages/services/WallSpotCleaning";
 import WindowCleaning from "@/pages/services/WindowCleaning";
 
+import Buderim from "@/pages/suburbs/Buderim";
+import Caloundra from "@/pages/suburbs/Caloundra";
+import CoolumBeach from "@/pages/suburbs/CoolumBeach";
+import KawanaWaters from "@/pages/suburbs/KawanaWaters";
+import Maroochydore from "@/pages/suburbs/Maroochydore";
+import Mooloolaba from "@/pages/suburbs/Mooloolaba";
+import Nambour from "@/pages/suburbs/Nambour";
+import NoosaHeads from "@/pages/suburbs/NoosaHeads";
+import Palmview from "@/pages/suburbs/Palmview";
+import PeregianBeach from "@/pages/suburbs/PeregianBeach";
+import SippyDowns from "@/pages/suburbs/SippyDowns";
+import TwinWaters from "@/pages/suburbs/TwinWaters";
+
 const rootRoute = createRootRoute({
   component: () => (
     <div className="min-h-screen flex flex-col">
@@ -86,6 +99,68 @@ const wallSpotCleaningRoute = createRoute({
   component: WallSpotCleaning,
 });
 
+// Suburb routes
+const noosaHeadsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/noosa-heads",
+  component: NoosaHeads,
+});
+const maroochydoreRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/maroochydore",
+  component: Maroochydore,
+});
+const caloundraRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/caloundra",
+  component: Caloundra,
+});
+const mooloolabaRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/mooloolaba",
+  component: Mooloolaba,
+});
+const kawanaWatersRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/kawana-waters",
+  component: KawanaWaters,
+});
+const buderimRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/buderim",
+  component: Buderim,
+});
+const nambourRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/nambour",
+  component: Nambour,
+});
+const coolumBeachRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/coolum-beach",
+  component: CoolumBeach,
+});
+const sippyDownsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/sippy-downs",
+  component: SippyDowns,
+});
+const palmviewRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/palmview",
+  component: Palmview,
+});
+const peregianBeachRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/peregian-beach",
+  component: PeregianBeach,
+});
+const twinWatersRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/twin-waters",
+  component: TwinWaters,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   aboutRoute,
@@ -97,6 +172,18 @@ const routeTree = rootRoute.addChildren([
   windowCleaningRoute,
   bathroomCleaningRoute,
   wallSpotCleaningRoute,
+  noosaHeadsRoute,
+  maroochydoreRoute,
+  caloundraRoute,
+  mooloolabaRoute,
+  kawanaWatersRoute,
+  buderimRoute,
+  nambourRoute,
+  coolumBeachRoute,
+  sippyDownsRoute,
+  palmviewRoute,
+  peregianBeachRoute,
+  twinWatersRoute,
 ]);
 
 const router = createRouter({ routeTree, defaultPreload: "intent" });

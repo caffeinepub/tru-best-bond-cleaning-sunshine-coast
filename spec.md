@@ -1,36 +1,26 @@
 # Tru Best Bond Cleaning Sunshine Coast
 
 ## Current State
-New project — no existing pages or backend.
+The site has a Home page, 6 service pages, About, FAQ, Contact pages, plus Navbar, Footer, SEO component, WhatsApp float. No suburb-specific pages exist yet.
 
 ## Requested Changes (Diff)
 
 ### Add
-- Multi-page SEO website for Tru Best Bond Cleaning Sunshine Coast
-- Homepage with hero, services overview, trust signals, FAQ (12 questions), and contact form
-- Individual service pages: Bond/End-of-Lease Cleaning, Carpet Cleaning, Oven Cleaning, Window Cleaning, Wall Spot Cleaning, Bathroom & Toilet Cleaning
-- Each service page: ~400-word SEO description, branded image with alt text
-- FAQ page answering all 12 questions (including top-rated companies list with Tru Bond Cleaning at #5)
-- Contact page with WhatsApp link (0488841883) and mailto form that opens customer's email app sending to humptydumptybondcleaning@gmail.com (email hidden from UI)
-- SEO meta tags: title, description, keywords on every page
-- Google site verification tag in <head>: LGBPb31c8y91eig9pACZt2fDChSQQ7xZzPNGeQE7mlU
-- Branded images with alt text on all pages
-- Australian English, active voice, readable for a 10-year-old, 3000+ words total
-- Navigation header and footer with WhatsApp CTA
+- 12 suburb pages under `/suburbs/<slug>` for: Noosa Heads, Maroochydore, Caloundra, Mooloolaba, Kawana Waters, Buderim, Nambour, Coolum Beach, Sippy Downs, Palmview, Peregian Beach, Twin Waters
+- Each page: SEO component with unique title/description/keywords, hero image with descriptive alt text, ~400 words of semantically optimised content in simple Australian English
+- Each page: H1 with suburb name, intro paragraph, why-us section, local info, CTA
+- A "Suburbs We Serve" section on Home page with links to each suburb page
 
 ### Modify
-- N/A
+- App.tsx: register 12 new suburb routes
+- Home.tsx: add suburbs section with links to all 12 suburb pages
 
 ### Remove
-- N/A
+- Nothing removed
 
 ## Implementation Plan
-1. Generate branded hero image, service images
-2. Generate minimal Motoko backend (quote request storage)
-3. Build React frontend:
-   - index.html with Google verification meta tag
-   - React Router pages: Home, Services (6 sub-pages), FAQ, Contact, About
-   - SEO component injecting meta tags per page
-   - Contact form uses mailto: link to open customer email client
-   - WhatsApp floating button
-   - Full SEO-optimised content in Australian English
+1. Generate 2 suburb-themed images to share across pages
+2. Create a shared SuburbPage component to reduce repetition
+3. Create 12 suburb data entries (title, slug, description, content)
+4. Register all routes in App.tsx
+5. Add suburbs grid section to Home.tsx with internal links
